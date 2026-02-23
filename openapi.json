@@ -1,0 +1,108 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Japanese Furigana API",
+    "description": "Convert Japanese Kanji text to Hiragana, Katakana, or Romaji readings. Supports furigana (ruby), spaced, and plain conversion modes.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://furigana-api-production-a6e0.up.railway.app"
+    }
+  ],
+  "paths": {
+    "/furigana": {
+      "post": {
+        "operationId": "convertText",
+        "summary": "Convert Japanese text to furigana readings",
+        "description": "Convert Japanese Kanji text to Hiragana, Katakana, or Romaji",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["text"],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "description": "Japanese text to convert",
+                    "example": "東京都に住んでいます"
+                  },
+                  "to": {
+                    "type": "string",
+                    "enum": ["hiragana", "katakana", "romaji"],
+                    "default": "hiragana",
+                    "description": "Output format"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["normal", "spaced", "okurigana", "furigana"],
+                    "default": "furigana",
+                    "description": "Conversion mode"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful conversion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": { "type": "string" },
+                    "original": { "type": "string" },
+                    "to": { "type": "string" },
+                    "mode": { "type": "string" }
+                  }
+                },
+                "example": {
+                  "result": "とうきょうとにすんでいます",
+                  "original": "東京都に住んでいます",
+                  "to": "hiragana",
+                  "mode": "normal"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      },
+      "get": {
+        "operationId": "convertTextGet",
+        "summary": "Convert Japanese text (GET)",
+        "description": "Simple GET version for quick usage",
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" },
+            "example": "東京都に住んでいます"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": { "type": "string", "default": "hiragana" }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "schema": { "type": "string", "default": "furigana" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful conversion"
+          }
+        }
+      }
+    }
+  }
+}
